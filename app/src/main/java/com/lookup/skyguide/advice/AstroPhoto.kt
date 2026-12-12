@@ -113,6 +113,7 @@ object AstroPhotoAdvisor {
             ObjType.SUN, ObjType.MOON, ObjType.PLANET -> solarSystemGear(obj, vis, dec)
             ObjType.CONSTELLATION -> constellationGear(obj, dec)
             ObjType.STAR -> starGear(obj, dec)
+            ObjType.BLACK_HOLE -> blackHoleGear(obj, vis, dec, sb, size, ideal, mag)
             else -> deepSkyGear(obj, vis, dec, sb, size, ideal, mag)
         }
         return PhotoPlan(sb, summary, warnings, gear, vis)
@@ -351,6 +352,26 @@ object AstroPhotoAdvisor {
                 listOf(Setting("Instrument", "œil nu, puis jumelles 7×50 ou 10×50"), Setting("Aide", "Cette application, ou lampe rouge + carte du ciel")),
                 listOf("Les amas et nébuleuses de la constellation sont listés dans la vue ciel."))
         )
+    }
+
+    // ---------------------------------------------------------------- trou noir
+    private fun blackHoleGear(o: SkyObject, vis: Visibility, dec: Double, sb: Double?, size: Double, ideal: Double, mag: Double): List<GearAdvice> {
+        val intro = "Un trou noir est invisible : on photographie son environnement (${o.facts.firstOrNull { it.first == "Ce que l'on peut observer" }?.second ?: "objet associé"})"
+        if (o.mag == null) {
+            return listOf(
+                GearAdvice(Gear.DSLR_TRACKER, Suitability.GOOD, "$intro. Visez la région du ciel où il se trouve en champ large.",
+                    listOf(Setting("Focale", "35 – 85 mm"), Setting("Pose", "60 – 120 s"), Setting("ISO", "1600"), Setting("Ouverture", "f/2,8"), Setting("Empilement", "30+ images")),
+                    listOf("Le trou noir n'apparaîtra pas : seul le champ stellaire environnant.")),
+                GearAdvice(Gear.VISUAL, Suitability.NO, "Aucun objet observable directement : repérez la direction et imaginez la scène.",
+                    listOf(Setting("Instrument", "jumelles pour situer le champ")), emptyList())
+            )
+        }
+        // objet associé visible : réutilise les conseils du ciel profond (galaxie hôte) ou d'une étoile faible
+        val host = if (size >= 1.0) o.copy(type = ObjType.GALAXY) else o.copy(type = ObjType.OPEN_CLUSTER, majorArcmin = 1.0, minorArcmin = 1.0)
+        val base = deepSkyGear(host, vis, dec, surfaceBrightness(host), max(size, 1.0), idealFocal(max(size, 1.0)), mag)
+        return listOf(GearAdvice(Gear.VISUAL, Suitability.NO, "$intro.", listOf(Setting("Remarque", "Le trou noir lui-même ne peut être vu avec aucun instrument optique")), emptyList())) +
+            base.filter { it.gear != Gear.VISUAL }.map { it.copy(headline = it.headline) } +
+            base.filter { it.gear == Gear.VISUAL }
     }
 
     // ---------------------------------------------------------------- étoile

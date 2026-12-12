@@ -150,6 +150,7 @@ private fun InfoTab(vm: SkyViewModel, obj: SkyObject, details: ObjectDetails?, l
         if (obj.majorArcmin > 0) Fact("Taille apparente", AstroPhotoAdvisor.sizeText(obj.majorArcmin) + if (obj.minorArcmin > 0 && abs(obj.minorArcmin - obj.majorArcmin) > 0.1) " × " + AstroPhotoAdvisor.sizeText(obj.minorArcmin) else "")
         Fact("Ascension droite", raText(obj.raDeg))
         Fact("Déclinaison", decText(obj.decDeg))
+        obj.facts.forEach { (k, v) -> Fact(k, v) }
         if (obj.aliases.size > 1) Fact("Autres désignations", obj.aliases.distinct().joinToString(", "))
         plan?.visibility?.let { v ->
             SectionTitle("Dans votre ciel maintenant")

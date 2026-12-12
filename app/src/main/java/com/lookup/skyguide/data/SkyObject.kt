@@ -17,7 +17,8 @@ enum class ObjType(val fr: String, val deepSky: Boolean = false) {
     REFLECTION_NEBULA("Nébuleuse par réflexion", true),
     NEBULA("Nébuleuse", true),
     DARK_NEBULA("Nébuleuse obscure", true),
-    SUPERNOVA_REMNANT("Rémanent de supernova", true);
+    SUPERNOVA_REMNANT("Rémanent de supernova", true),
+    BLACK_HOLE("Trou noir", true);
 
     val isNebula get() = this in setOf(PLANETARY_NEBULA, EMISSION_NEBULA, REFLECTION_NEBULA, NEBULA, DARK_NEBULA, SUPERNOVA_REMNANT)
 }
@@ -45,7 +46,9 @@ data class SkyObject(
     val bayer: String? = null,
     /** Étiquette courte dessinée sur la carte (M31, NGC 7000…). */
     val shortLabel: String = name,
-    val aliases: List<String> = emptyList()
+    val aliases: List<String> = emptyList(),
+    /** Informations complémentaires affichées sur la fiche (masse, distance…). */
+    val facts: List<Pair<String, String>> = emptyList()
 ) {
     val isMoving get() = body != null
 }

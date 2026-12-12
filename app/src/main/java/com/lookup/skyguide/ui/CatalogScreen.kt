@@ -24,7 +24,7 @@ import java.util.Locale
 private val TYPE_ORDER = listOf(
     ObjType.SUN, ObjType.MOON, ObjType.PLANET, ObjType.CONSTELLATION, ObjType.STAR, ObjType.GALAXY,
     ObjType.OPEN_CLUSTER, ObjType.GLOBULAR_CLUSTER, ObjType.PLANETARY_NEBULA, ObjType.EMISSION_NEBULA,
-    ObjType.REFLECTION_NEBULA, ObjType.NEBULA, ObjType.DARK_NEBULA, ObjType.SUPERNOVA_REMNANT
+    ObjType.REFLECTION_NEBULA, ObjType.NEBULA, ObjType.DARK_NEBULA, ObjType.SUPERNOVA_REMNANT, ObjType.BLACK_HOLE
 )
 
 private sealed interface Row {
@@ -122,4 +122,5 @@ private fun plural(t: ObjType) = when (t) {
     ObjType.NEBULA -> "Nébuleuses"
     ObjType.DARK_NEBULA -> "Nébuleuses obscures"
     ObjType.SUPERNOVA_REMNANT -> "Rémanents de supernova"
+    ObjType.BLACK_HOLE -> "Trous noirs connus"
 }

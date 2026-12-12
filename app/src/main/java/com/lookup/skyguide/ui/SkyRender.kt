@@ -102,6 +102,7 @@ private fun dsoColor(t: ObjType) = when (t) {
     ObjType.EMISSION_NEBULA, ObjType.NEBULA, ObjType.SUPERNOVA_REMNANT -> Color(0xFFF06292)
     ObjType.REFLECTION_NEBULA -> Color(0xFF81D4FA)
     ObjType.DARK_NEBULA -> Color(0xFF9E9E9E)
+    ObjType.BLACK_HOLE -> Color(0xFFB388FF)
     else -> Color.White
 }
 
@@ -202,7 +203,7 @@ fun DrawScope.drawSky(
         for (o in catalog.dsos) {
             val mag = o.mag ?: 99.0
             val messier = o.shortLabel.length > 1 && o.shortLabel[0] == 'M' && o.shortLabel.drop(1).all { it.isDigit() }
-            if (mag > dl && !(messier && fov < 90)) continue
+            if (mag > dl && !(messier && fov < 90) && !(o.type == ObjType.BLACK_HOLE && fov < 100)) continue
             if (!view.project(o.vec, tmp) || !view.inScreen(tmp[0], tmp[1], 60f)) continue
             val sizePx = (view.focal * tan(o.majorArcmin / 60.0 * DEG)).toFloat()
             val r = max(sizePx / 2f, 6f * d).coerceAtMost(120f * d)
@@ -221,13 +222,19 @@ fun DrawScope.drawSky(
                     drawCircle(colr, r, c, style = Stroke(sw))
                     drawLine(colr, Offset(c.x - r, c.y), Offset(c.x + r, c.y), sw); drawLine(colr, Offset(c.x, c.y - r), Offset(c.x, c.y + r), sw)
                 }
+                ObjType.BLACK_HOLE -> {
+                    val br = 7f * d
+                    drawCircle(Color(0xFF000000), br, c)
+                    drawCircle(colr, br, c, style = Stroke(sw * 1.4f))
+                    drawCircle(colr.copy(alpha = colr.alpha * 0.5f), br * 1.7f, c, style = Stroke(sw * 0.8f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f * d, 3f * d))))
+                }
                 ObjType.PLANETARY_NEBULA -> {
                     drawCircle(colr, r * 0.7f, c, style = Stroke(sw))
                     for (a in 0 until 4) { val ang = a * PI / 2; drawLine(colr, Offset(c.x + (r * 0.7f * cos(ang)).toFloat(), c.y + (r * 0.7f * sin(ang)).toFloat()), Offset(c.x + (r * 1.3f * cos(ang)).toFloat(), c.y + (r * 1.3f * sin(ang)).toFloat()), sw) }
                 }
                 else -> drawRect(colr, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(sw, pathEffect = if (o.type == ObjType.DARK_NEBULA) PathEffect.dashPathEffect(floatArrayOf(3f * d, 3f * d)) else null))
             }
-            val showLabel = fov < 55 || mag < 6.0 || messier && fov < 90
+            val showLabel = fov < 55 || mag < 6.0 || messier && fov < 90 || o.type == ObjType.BLACK_HOLE
             if (showLabel) drawIntoCanvas { it.nativeCanvas.drawText(o.shortLabel, c.x + r + 4 * d, c.y + 4 * d, paints.dso) }
             hits += Hit(c.x, c.y, o, max(r, 18f * d) + 8f * d, 4)
         }

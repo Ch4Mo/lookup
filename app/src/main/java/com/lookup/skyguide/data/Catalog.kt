@@ -144,7 +144,7 @@ class Catalog(
                     aliases = listOf(id, alias, nameEn, nameFr).filter { it.isNotBlank() }
                 )
             }
-            return Catalog(xs, ys, zs, mags, bvs, sel, selIdx, dsos, constellations)
+            return Catalog(xs, ys, zs, mags, bvs, sel, selIdx, dsos + BlackHoles.all, constellations)
         }
     }
 }

@@ -101,7 +101,7 @@ class Remote(cacheDir: File) {
     private fun enc(s: String) = URLEncoder.encode(s.replace(' ', '_'), "UTF-8").replace("+", "%20")
 
     private val ASTRO_WORDS = Regex(
-        "astronom|étoile|galaxie|nébuleuse|amas|constellation|planète|satellite|soleil|lune|magnitude|ciel|messier|ngc|star|galaxy|nebula|cluster|planet|moon|sun|sky",
+        "astronom|trou noir|black hole|quasar|étoile|galaxie|nébuleuse|amas|constellation|planète|satellite|soleil|lune|magnitude|ciel|messier|ngc|star|galaxy|nebula|cluster|planet|moon|sun|sky",
         RegexOption.IGNORE_CASE
     )
 

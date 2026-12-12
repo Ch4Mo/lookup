@@ -116,7 +116,7 @@ fun SkyScreen(vm: SkyViewModel, tracker: OrientationTracker) {
                 }
                 bodies.forEach { (o, _) -> consider(o, -1.0) }
                 catalog.selectableStars.forEach { if ((it.mag ?: 9.0) < 3.6) consider(it) }
-                if (vm.layers.deepSky) catalog.dsos.forEach { if ((it.mag ?: 99.0) < dsoLimit(v.fovYDeg)) consider(it, -0.3) }
+                if (vm.layers.deepSky) catalog.dsos.forEach { if ((it.mag ?: 99.0) < dsoLimit(v.fovYDeg) || it.type == ObjType.BLACK_HOLE) consider(it, -0.3) }
                 centerObj = best
                 var bc: Constellation? = null; var bd = Double.MAX_VALUE
                 for (c in catalog.constellations) {

@@ -72,4 +72,21 @@ class SkyViewTest {
         assertTrue("alt=${aa.altDeg}", aa.altDeg > 20)
         assertEquals("sud-est à sud", true, aa.azDeg in 120.0..210.0)
     }
+
+    @Test fun blackHolesAreCataloguedAndPlaced() {
+        val bhs = catalog.dsos.filter { it.type == ObjType.BLACK_HOLE }
+        assertTrue(bhs.size >= 15)
+        assertEquals(bhs.size, bhs.map { it.id }.toSet().size)
+        // Sgr A* est près du centre galactique (RA 17h45m, Dec -29°) ; M87* dans la Vierge
+        val sgr = bhs.first { it.shortLabel == "Sgr A*" }
+        assertEquals(0.0, sgr.vec.angleTo(AstroMath.unitVector(266.417, -29.008)), 0.01)
+        val m87 = bhs.first { it.shortLabel == "M87*" }
+        assertEquals(12.39, m87.decDeg, 0.01)
+        assertTrue(bhs.all { it.facts.any { f -> f.first == "Masse" } })
+        // chaque fiche produit des conseils sans erreur
+        for (b in bhs) {
+            val vis = com.lookup.skyguide.astro.VisibilityCalc.compute({ b.vec }, System.currentTimeMillis(), 48.85, 2.35)
+            assertTrue(com.lookup.skyguide.advice.AstroPhotoAdvisor.plan(b, vis, 48.85).gear.isNotEmpty())
+        }
+    }
 }
