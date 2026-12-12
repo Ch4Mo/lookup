@@ -48,6 +48,7 @@ class SkyViewModel(app: Application) : AndroidViewModel(app) {
     var plan by mutableStateOf<PhotoPlan?>(null); private set
     var searchOpen by mutableStateOf(false)
     var settingsOpen by mutableStateOf(false)
+    var listOpen by mutableStateOf(false)
 
     private var detailJob: Job? = null
 

@@ -48,6 +48,7 @@ class MainActivity : ComponentActivity() {
                 }
                 Box(Modifier.fillMaxSize()) {
                     SkyScreen(vm, tracker)
+                    if (vm.listOpen) com.lookup.skyguide.ui.CatalogScreen(vm) { vm.listOpen = false }
                     vm.selected?.let { DetailScreen(vm, it) { vm.select(null) } }
                 }
             }

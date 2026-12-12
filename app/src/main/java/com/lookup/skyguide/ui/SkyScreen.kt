@@ -259,9 +259,10 @@ private fun TopBar(vm: SkyViewModel, modifier: Modifier) {
             Text("SkyGuide", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text("${f1(vm.place.lat)}°, ${f1(vm.place.lon)}° · ${vm.place.source}", color = Color(0xAAFFFFFF), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        SmallBtn("🔍 Chercher") { vm.searchOpen = true }
+        SmallBtn("🔍") { vm.searchOpen = true }
+        SmallBtn("📋 Liste") { vm.listOpen = true }
         Box {
-            SmallBtn("☰ Calques") { menu = true }
+            SmallBtn("☰") { menu = true }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 @Composable fun row(label: String, v: Boolean, set: (Boolean) -> Unit) = DropdownMenuItem(
                     text = { Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(v, null); Spacer(Modifier.width(6.dp)); Text(label) } },
